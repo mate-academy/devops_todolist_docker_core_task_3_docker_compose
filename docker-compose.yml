@@ -13,7 +13,8 @@ services:
     networks:
       - db-data-network
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     restart: unless-stopped
   mysql:
     image: mysql-local:1.0.0
@@ -30,6 +31,11 @@ services:
       - MYSQL_DATABASE=app_db
       - MYSQL_USER=app_user
       - MYSQL_PASSWORD=1234
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost']
+      interval: 5s
+      timeout: 3s
+      retries: 5
     networks:
       - db-data-network
 
