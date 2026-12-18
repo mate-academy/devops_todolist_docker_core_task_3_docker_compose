@@ -13,7 +13,8 @@ docker-compose ps
 
 ## Access the Application
 Once the container is running, open your browser and go to:
-- Main page: http://localhost:8080/
+- Main page: http://localhost:8000/
+- API: http://localhost:8000/api/
 
 ## Stopping containers with data persistence (Volume):
 ```bash
