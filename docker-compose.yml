@@ -20,6 +20,12 @@ services:
       - MYSQL_PASSWORD=1234
     networks:
       - db-data-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
   todoapp:
     image: todoapp:1.0
     build:
@@ -33,7 +39,8 @@ services:
     networks:
       - db-data-net
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     restart: unless-stopped
 volumes:
   db-data:
